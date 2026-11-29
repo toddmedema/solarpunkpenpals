@@ -563,7 +563,7 @@ body {
 }
 
 a {
-  color: #629aac;
+  color: #3b6e7e;
   text-decoration: none;
   -webkit-transition: color 150ms linear;
   -ms-transition: color 150ms linear;
@@ -572,18 +572,44 @@ a {
 a:hover {
   cursor: pointer;
   text-decoration: underline;
-  color: #467584;
+  color: #285a6a;
 }
 a:visited {
-  color: #467584;
+  color: #356576;
+}
+/* Links inside running text shouldn't be marked by color alone */
+main p a:not(.button),
+main li a,
+figcaption a,
+#characterInspirations label a,
+#footer a {
+  text-decoration: underline;
 }
 .center {
   text-align: center;
 }
+/* Size-matched stand-ins so headings don't reflow when Big Shoulders loads.
+   The all-caps title needs a narrower match than mixed-case headings. */
+@font-face {
+  font-family: "Big Shoulders Title Fallback";
+  src: local("Arial"), local("Roboto"), local("Liberation Sans");
+  size-adjust: 64%;
+  ascent-override: 154%;
+  descent-override: 33.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Big Shoulders Fallback";
+  src: local("Arial"), local("Roboto"), local("Liberation Sans");
+  size-adjust: 85%;
+  ascent-override: 116%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
 h1,
 h2,
 h3 {
-  font-family: "Big Shoulders", sans-serif;
+  font-family: "Big Shoulders", "Big Shoulders Fallback", sans-serif;
   font-optical-sizing: auto;
   font-weight: 500;
   font-style: normal;
@@ -614,7 +640,7 @@ button,
 .button {
   color: #ffffff !important;
   font-size: 1em;
-  font-family: "Big Shoulders", sans-serif;
+  font-family: "Big Shoulders", "Big Shoulders Fallback", sans-serif;
   font-optical-sizing: auto;
   font-weight: 500;
   font-style: normal;
@@ -652,6 +678,7 @@ a:hover .svgicon {
 
 /* Elements */
 #title h1 {
+  font-family: "Big Shoulders", "Big Shoulders Title Fallback", sans-serif;
   font-weight: 500;
   text-transform: uppercase;
   font-size: 48px;
@@ -841,14 +868,23 @@ div.hrContent {
   margin-bottom: 0.5em;
   margin-right: 0.25em;
 }
+/* 24px tap target around a small visible bar */
 .glide__bullet {
-  background: #ccc;
+  width: 24px;
+  height: 24px;
+  padding: 9px 2px;
+  border: none;
+  background-color: #ccc;
 }
 .glide__bullet--active {
-  background: #298bc5;
+  background-color: #298bc5;
 }
 .glide__bullet:hover {
-  background: #49abe5;
+  background-color: #49abe5;
+}
+.glide__bullet,
+.glide__bullet:hover {
+  background-clip: content-box;
 }
 .glide--rtl {
   direction: rtl;
@@ -908,9 +944,27 @@ div.hrContent {
   transition: opacity 0.5s;
 }
 #characterInspirations img {
+  width: auto;
+  height: auto;
   max-height: 90vh;
   max-width: 100%;
   margin: auto;
   display: block;
   margin-bottom: 1em;
+}
+
+.signup-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3em;
+}
+.signup-form input[type="email"] {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: "Big Shoulders", "Big Shoulders Fallback", sans-serif;
+}
+.glide__slide h3 {
+  margin-bottom: 0.4em;
 }
