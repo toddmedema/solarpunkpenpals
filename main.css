@@ -563,7 +563,7 @@ body {
 }
 
 a {
-  color: #629aac;
+  color: #3b6e7e;
   text-decoration: none;
   -webkit-transition: color 150ms linear;
   -ms-transition: color 150ms linear;
@@ -572,10 +572,18 @@ a {
 a:hover {
   cursor: pointer;
   text-decoration: underline;
-  color: #467584;
+  color: #285a6a;
 }
 a:visited {
-  color: #467584;
+  color: #356576;
+}
+/* Links inside running text shouldn't be marked by color alone */
+main p a:not(.button),
+main li a,
+figcaption a,
+#characterInspirations label a,
+#footer a {
+  text-decoration: underline;
 }
 .center {
   text-align: center;
@@ -860,14 +868,23 @@ div.hrContent {
   margin-bottom: 0.5em;
   margin-right: 0.25em;
 }
+/* 24px tap target around a small visible bar */
 .glide__bullet {
-  background: #ccc;
+  width: 24px;
+  height: 24px;
+  padding: 9px 2px;
+  border: none;
+  background-color: #ccc;
 }
 .glide__bullet--active {
-  background: #298bc5;
+  background-color: #298bc5;
 }
 .glide__bullet:hover {
-  background: #49abe5;
+  background-color: #49abe5;
+}
+.glide__bullet,
+.glide__bullet:hover {
+  background-clip: content-box;
 }
 .glide--rtl {
   direction: rtl;
