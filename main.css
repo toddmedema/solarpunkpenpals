@@ -527,7 +527,7 @@ table {
   top: -100px;
   left: 0;
   padding: 0.75em 1em;
-  background: #298bc5;
+  background: #1f6f9f;
   color: #fff;
   z-index: 10000;
   transition: top 0.2s;
@@ -650,7 +650,7 @@ button,
   text-decoration: none;
   border: 1px solid #e6e6e6;
   border-radius: 5px;
-  background: #298bc5;
+  background: #1f6f9f;
   -webkit-transition: background-color 150ms linear;
   -ms-transition: background-color 150ms linear;
   transition: background-color 150ms linear;
@@ -658,7 +658,7 @@ button,
 button:hover,
 .button:hover {
   cursor: pointer;
-  background: #49abe5;
+  background: #185a82;
 }
 input {
   font-size: 1em;
@@ -864,7 +864,7 @@ div.hrContent {
   -webkit-touch-callout: none;
   user-select: none;
   text-align: right;
-  margin-top: -0.5em;
+  margin-top: 0;
   margin-bottom: 0.5em;
   margin-right: 0.25em;
 }
@@ -967,4 +967,17 @@ div.hrContent {
 }
 .glide__slide h3 {
   margin-bottom: 0.4em;
+}
+
+/* Character page */
+.character,
+#create {
+  margin-top: 1.4em;
+}
+.art img {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: 0 auto 1em;
 }
